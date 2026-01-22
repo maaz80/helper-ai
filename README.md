@@ -1,40 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Real-Time AI Chat Assistant
 
-## Getting Started
+A modern, high-performance web application that provides real-time AI responses using Google’s Gemini Flash Latest model. This project focuses on efficient data streaming, persistent WebSocket connections, and a responsive user interface.
 
-First, run the development server:
+## Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The project fulfills all core requirements specified in the assignment while adding several advanced enhancements:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Real-Time Streaming**: AI responses are delivered in chunks as they are generated, ensuring the user doesn't have to wait for the full response to finish.
+* **Smart State Management**: Maintains a complete message history for the current session while handling loading states with pulse-effect skeleton screens.
+* **Auto-Reconnect & Visibility Logic**: Includes a robust connection handler that automatically attempts to reconnect if the server goes down. It also triggers a reconnection when the user refocuses the tab.
+* **Advanced UI/UX**: Built with a sleek dark theme, featuring formatted code blocks with a dedicated syntax header and a one-click copy button.
+* **Smart Scrolling**: Detects manual user scrolling to pause auto-scroll, preventing jittering while the AI is responding.
+* **User Message Copy**: Each user message includes a minimalist copy icon for quick clipboard access.
+* **Custom Minimalist Scrollbar**: Replaced standard browser scrollbars with a custom-designed, thin scrollbar for a consistent aesthetic.
+* **Input Safety Controls**: The input field and send button are disabled while the AI is processing or typing its response to prevent data conflicts.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+The following technologies were used to build this application:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+* **Frontend**: Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
+* **Backend**: Node.js WebSocket Server (ws).
+* **AI Engine**: Google Generative AI (Gemini Flash Latest).
+* **Icons**: Lucide React.
+* **Formatting**: React Markdown for rendering AI responses and code.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Setup
 
-## Learn More
+Follow these steps to set up and run the project locally:
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Prerequisites
+Ensure you have Node.js installed on your system.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+### 2. Environment Variables
+Create a file named `.env.local` in the root directory and add your Google Gemini API key:
+`GEMINI_API_KEY=your_api_key_here`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Installation
+Install the necessary dependencies for the project:
+`npm install`
 
-## Deploy on Vercel
+### 4. Running the Application
+You will need to open two separate terminals to run the backend and the frontend simultaneously.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Terminal 1 (Backend Server):**
+`node server/ws-server.js`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+**Terminal 2 (Frontend Development):**
+`npm run dev`
+
+Once started, navigate to `http://localhost:3000` in your browser.
+
+## Project Architecture
+
+* **src/hooks/useChat.ts**: The core logic layer. It manages the WebSocket lifecycle, error handling, auto-reconnection, and the word-by-word typewriter printing effect.
+* **src/app/page.tsx**: The presentation layer. It handles the UI layout, responsive message mapping, and dynamic styling for User and AI roles.
+* **server/ws-server.js**: A lightweight Node.js server that acts as a bridge between the client and the Google Gemini API.
+
+## Requirement Checklist (Compliance)
+
+1.  **Connection Status**: Features a live header indicator showing "ONLINE" or "OFFLINE" based on the socket state.
+2.  **Error Handling**: Automatically detects connection losses and initiates a retry loop without requiring a page refresh.
+3.  **12-Hour Timestamps**: Every message is tagged with a time in HH:MM AM/PM format.
+4.  **Word-by-Word Streaming**: Enhances readability by streaming full words rather than individual characters during the AI response.
+
+## Submission Details
+
+* **Time Spent on Assignment**: Approximately 7-9 hours (including backend WebSocket setup, frontend UI integration, custom scrollbar styling, and robust error handling/auto-reconnect logic).
+* **Link to Demo Video**: https://drive.google.com/file/d/1K7wJoNNWlh9kjHBhd8hOVNBrW-178qZ5/view?usp=sharing
